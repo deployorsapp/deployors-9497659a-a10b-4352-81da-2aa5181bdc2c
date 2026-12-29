@@ -28,6 +28,7 @@
 ## ملفات التفاعل
 
 - `scripts/navigation.js`
+- `scripts/cities.js`
 - `scripts/astronomy.js`
 - `scripts/app.js`
 - `scripts/deployors-media.js`

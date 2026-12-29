@@ -16,6 +16,7 @@
     "styles/responsive.css",
     "styles/animations.css",
     "scripts/navigation.js",
+    "scripts/cities.js",
     "scripts/astronomy.js",
     "scripts/app.js",
     "styles/deployors-media.css",
