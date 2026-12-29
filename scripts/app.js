@@ -28,6 +28,8 @@ function renderCities(){
  for(const city of saudiCities){const o=document.createElement('option');o.value=city.id;o.textContent=city[state.lang];select.append(o)}
  select.value=state.city||'';
  $('cityStatus').textContent=state.city?text('المدينة المختارة: ','Selected city: ')+saudiCities.find(c=>c.id===state.city)[state.lang]:'';
+ const city=saudiCities.find(c=>c.id===state.city);
+ $('headerCity').textContent=city?text('المدينة: ','City: ')+city[state.lang]:hasLocation()?text('الموقع بالإحداثيات','Location by coordinates'):text('اختر مدينتك','Choose your city');
 }
 function renderZones(){
  const query=$('zoneSearch').value.trim().toLowerCase().replace(/ /g,'_');
