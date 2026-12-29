@@ -21,6 +21,7 @@
 - `styles/prayers.css`
 - `styles/calendar.css`
 - `styles/qibla.css`
+- `styles/tasbih.css`
 - `styles/responsive.css`
 - `styles/animations.css`
 - `styles/deployors-media.css`
@@ -30,6 +31,7 @@
 - `scripts/navigation.js`
 - `scripts/cities.js`
 - `scripts/astronomy.js`
+- `scripts/tasbih.js`
 - `scripts/app.js`
 - `scripts/deployors-media.js`
 

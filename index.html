@@ -16,16 +16,17 @@
 <link rel="stylesheet" href="styles/prayers.css">
 <link rel="stylesheet" href="styles/calendar.css">
 <link rel="stylesheet" href="styles/qibla.css">
+<link rel="stylesheet" href="styles/tasbih.css">
 <link rel="stylesheet" href="styles/responsive.css">
 <link rel="stylesheet" href="styles/animations.css">
 </head>
 <body>
 <header class="site">
 <div class="container header-inner">
-<a class="brand" href="#now" aria-label="Time & Prayer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 9A19 19 0 1 0 42 25" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M16 31 31 16M24 24l9 4" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="var(--accent)"/></svg><span>Time &amp; Prayer</span></a>
+<a class="brand" href="#now" aria-label="Time &amp; Prayer"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 9A19 19 0 1 0 42 25" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M16 31 31 16M24 24l9 4" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="var(--accent)"/></svg><span>Time &amp; Prayer</span></a>
 <a class="selected-city" href="#location"><i data-icon="map-pin" aria-hidden="true"></i><span id="headerCity" aria-live="polite">اختر مدينتك</span></a>
 <nav class="nav" id="navigation" aria-label="التنقل">
-<a href="#location" data-ar="الموقع" data-en="Location">الموقع</a><a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a><a href="#monthly" data-ar="المواقيت الشهرية" data-en="Monthly times">المواقيت الشهرية</a><a href="#qibla" data-ar="القبلة" data-en="Qibla">القبلة</a><a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a><a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a>
+<a href="#location" data-ar="الموقع" data-en="Location">الموقع</a><a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a><a href="#monthly" data-ar="المواقيت الشهرية" data-en="Monthly times">المواقيت الشهرية</a><a href="#qibla" data-ar="القبلة" data-en="Qibla">القبلة</a><a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a><a href="#tasbih" data-ar="المسبحة" data-en="Tasbih">المسبحة</a><a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a>
 </nav>
 <div class="header-actions"><button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الداكن والفاتح"><i data-icon="moon" aria-hidden="true"></i></button><button class="icon-btn" type="button" id="langToggle" aria-label="Switch language">EN</button><button class="icon-btn mobile-menu" type="button" id="menuToggle" aria-label="فتح القائمة" aria-controls="navigation" aria-expanded="false"><i data-icon="menu" aria-hidden="true"></i></button></div>
 </div>
@@ -106,6 +107,19 @@
 </div>
 </section>
 
+<section class="section" id="tasbih">
+<div class="container tasbih-layout">
+<div class="tasbih-copy"><div class="divider-orbit"></div><p class="eyebrow" data-ar="المسبحة" data-en="TASBIH">المسبحة</p><h2 data-ar="مسبحة بلمسة واحدة" data-en="A simple tasbih counter">مسبحة بلمسة واحدة</h2><p data-ar="اضغط على زر التسبيح للعد، ويمكنك تصحيح العدد أو البدء من جديد." data-en="Press the count button to keep track, correct the count, or start again.">اضغط على زر التسبيح للعد، ويمكنك تصحيح العدد أو البدء من جديد.</p></div>
+<div class="panel tasbih-counter">
+<span class="muted" id="tasbihLabel" data-ar="عدد التسبيحات" data-en="Tasbih count">عدد التسبيحات</span>
+<output class="tasbih-number" id="tasbihCount" aria-labelledby="tasbihLabel" aria-live="polite">0</output>
+<button class="btn tasbih-add" type="button" id="tasbihAdd"><i data-icon="plus" aria-hidden="true"></i><span data-ar="سبّح" data-en="Count">سبّح</span></button>
+<div class="tasbih-controls"><button class="btn secondary" type="button" id="tasbihMinus" disabled><i data-icon="minus" aria-hidden="true"></i><span data-ar="إنقاص" data-en="Subtract">إنقاص</span></button><button class="btn secondary" type="button" id="tasbihReset" disabled><i data-icon="refresh-cw" aria-hidden="true"></i><span data-ar="تصفير العداد" data-en="Reset counter">تصفير العداد</span></button></div>
+<p class="tasbih-hint" data-ar="يبدأ العداد من جديد عند إعادة تحميل الصفحة." data-en="The counter resets when the page is reloaded.">يبدأ العداد من جديد عند إعادة تحميل الصفحة.</p>
+</div>
+</div>
+</section>
+
 <section class="section" id="settings">
 <div class="container">
 <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="تفضيلاتك" data-en="PREFERENCES">تفضيلاتك</p><h2 data-ar="اضبط تجربتك" data-en="Make it yours">اضبط تجربتك</h2></div><p data-ar="طريقة الحساب والمدينة والإحداثيات والمنطقة الزمنية تبقى خلال الجلسة الحالية." data-en="Calculation method, city, coordinates, and time zone remain for the current session.">طريقة الحساب والمدينة والإحداثيات والمنطقة الزمنية تبقى خلال الجلسة الحالية.</p></div>
@@ -122,12 +136,13 @@
 
 <footer class="footer"><div class="container footer-inner">
 <div><a class="brand" href="#now"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 9A19 19 0 1 0 42 25" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M16 31 31 16M24 24l9 4" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="var(--accent)"/></svg><span>Time &amp; Prayer</span></a><p data-ar="وقتك وصلاتك، في مساحة واحدة." data-en="Your time and prayer, in one place.">وقتك وصلاتك، في مساحة واحدة.</p></div>
-<div class="footer-links"><a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a><a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a><a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a></div><p>Time &amp; Prayer</p>
+<div class="footer-links"><a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a><a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a><a href="#tasbih" data-ar="المسبحة" data-en="Tasbih">المسبحة</a><a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a></div><p>Time &amp; Prayer</p>
 </div></footer>
 
 <script src="scripts/navigation.js"></script>
 <script src="scripts/cities.js"></script>
 <script src="scripts/astronomy.js"></script>
+<script src="scripts/tasbih.js"></script>
 <script src="scripts/app.js"></script>
 </body>
 </html>
