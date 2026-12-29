@@ -1,0 +1,33 @@
+{
+  "name": "Time &amp; Prayer",
+  "entry": "index.html",
+  "format": "static-modular",
+  "files": [
+    "index.html",
+    "styles/tokens.css",
+    "styles/base.css",
+    "styles/layout.css",
+    "styles/components.css",
+    "styles/hero.css",
+    "styles/location.css",
+    "styles/prayers.css",
+    "styles/calendar.css",
+    "styles/qibla.css",
+    "styles/responsive.css",
+    "styles/animations.css",
+    "scripts/navigation.js",
+    "scripts/astronomy.js",
+    "scripts/app.js",
+    "styles/deployors-media.css",
+    "scripts/deployors-media.js",
+    "404.html",
+    "robots.txt",
+    "site.webmanifest",
+    "package.json",
+    "vercel.json",
+    "netlify.toml",
+    ".gitignore",
+    "README.md",
+    "deployors.json"
+  ]
+}

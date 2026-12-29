@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-font="ibm-plex-sans-arabic" data-font-heading="noto-kufi-arabic" data-theme="dark">
+<head>
+<link rel="stylesheet" href="styles/deployors-media.css"><script src="scripts/deployors-media.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time &amp; Prayer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M35 9A19 19 0 1 0 42 25' fill='none' stroke='%23E7B44A' stroke-width='2.5'/%3E%3Cpath d='M16 31 31 16M24 24l9 4' fill='none' stroke='%23F8FAFC' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='35' cy='9' r='3' fill='%23E7B44A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/hero.css">
+<link rel="stylesheet" href="styles/location.css">
+<link rel="stylesheet" href="styles/prayers.css">
+<link rel="stylesheet" href="styles/calendar.css">
+<link rel="stylesheet" href="styles/qibla.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+<header class="site">
+  <div class="container header-inner">
+    <a class="brand" href="#now" aria-label="Time & Prayer">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 9A19 19 0 1 0 42 25" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M16 31 31 16M24 24l9 4" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="var(--accent)"/></svg>
+      <span>Time &amp; Prayer</span>
+    </a>
+    <nav class="nav" id="navigation" aria-label="التنقل">
+      <a href="#location" data-ar="الموقع" data-en="Location">الموقع</a>
+      <a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a>
+      <a href="#monthly" data-ar="المواقيت الشهرية" data-en="Monthly times">المواقيت الشهرية</a>
+      <a href="#qibla" data-ar="القبلة" data-en="Qibla">القبلة</a>
+      <a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a>
+      <a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الداكن والفاتح"><i data-icon="moon" aria-hidden="true"></i></button>
+      <button class="icon-btn" type="button" id="langToggle" aria-label="Switch language">EN</button>
+      <button class="icon-btn mobile-menu" type="button" id="menuToggle" aria-label="فتح القائمة" aria-controls="navigation" aria-expanded="false"><i data-icon="menu" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" id="now">
+  <div class="container hero-inner">
+    <p class="eyebrow" data-ar="الوقت، في مكانه الصحيح" data-en="Time, in its place">الوقت، في مكانه الصحيح</p>
+    <p class="hero-location"><strong id="heroZone">—</strong><br><span data-ar="المنطقة الزمنية المختارة" data-en="Selected time zone">المنطقة الزمنية المختارة</span></p>
+    <div class="orbit-clock">
+      <h1 class="clock" id="clock" aria-label="الوقت الحالي">--:--<small> --</small></h1>
+      <div class="dates"><span id="gregorian">—</span><span aria-hidden="true">·</span><span id="hijri">—</span></div>
+    </div>
+    <div class="next-prayer"><span data-ar="الصلاة القادمة" data-en="Next prayer">الصلاة القادمة</span><strong id="nextPrayer">—</strong><span id="countdown" class="muted">—</span></div>
+    <a class="btn" href="#location"><i data-icon="map-pin" aria-hidden="true"></i><span data-ar="حدد موقعك" data-en="Set your location">حدد موقعك</span></a>
+    <p class="hero-note" data-ar="اختر المنطقة الزمنية وأدخل الموقع لعرض المواقيت." data-en="Choose a time zone and set your coordinates to see prayer times.">اختر المنطقة الزمنية وأدخل الموقع لعرض المواقيت.</p>
+  </div>
+</section>
+
+<section class="section" id="location">
+  <div class="container">
+    <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="المكان والوقت" data-en="PLACE AND TIME">المكان والوقت</p><h2 data-ar="اختر أين أنت" data-en="Choose your location">اختر أين أنت</h2></div><p data-ar="ابحث في مناطق الوقت المتاحة في جهازك، ثم أدخل إحداثيات الموقع أو استخدم تحديد الموقع." data-en="Search the time zones available on your device, then enter coordinates or use location detection.">ابحث في مناطق الوقت المتاحة في جهازك، ثم أدخل إحداثيات الموقع أو استخدم تحديد الموقع.</p></div>
+    <div class="location-grid">
+      <div class="panel">
+        <h3 data-ar="المنطقة الزمنية" data-en="Time zone">المنطقة الزمنية</h3>
+        <p data-ar="الأسماء وفق قاعدة المناطق الزمنية في المتصفح؛ لا تشمل بالضرورة كل أسماء المدن." data-en="Names come from the browser’s time zone database; not every city is listed.">الأسماء وفق قاعدة المناطق الزمنية في المتصفح؛ لا تشمل بالضرورة كل أسماء المدن.</p>
+        <div class="zone-row">
+          <div><label for="zoneSearch" data-ar="ابحث باسم المدينة أو المنطقة" data-en="Search by city or region">ابحث باسم المدينة أو المنطقة</label><input id="zoneSearch" type="search" autocomplete="off" placeholder="Riyadh, London, Tokyo"></div>
+          <div><label for="zoneSelect" data-ar="اختر المنطقة الزمنية" data-en="Select a time zone">اختر المنطقة الزمنية</label><select id="zoneSelect"><option value="" data-ar="جارٍ إعداد القائمة" data-en="Preparing the list">جارٍ إعداد القائمة</option></select></div>
+        </div>
+        <p id="zoneStatus" class="status" role="status"></p>
+      </div>
+      <div class="panel coordinates">
+        <h3 data-ar="إحداثيات الصلاة والقبلة" data-en="Coordinates for prayer and qibla">إحداثيات الصلاة والقبلة</h3>
+        <p data-ar="تحقق من أن الإحداثيات والمنطقة الزمنية تخصان المكان نفسه." data-en="Make sure the coordinates and time zone refer to the same location.">تحقق من أن الإحداثيات والمنطقة الزمنية تخصان المكان نفسه.</p>
+        <div class="field-grid">
+          <div><label for="latitude" data-ar="خط العرض" data-en="Latitude">خط العرض</label><input id="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="24.7136"></div>
+          <div><label for="longitude" data-ar="خط الطول" data-en="Longitude">خط الطول</label><input id="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="46.6753"></div>
+        </div>
+        <div class="field-actions"><button class="btn" type="button" id="applyCoords" data-ar="تطبيق الإحداثيات" data-en="Apply coordinates">تطبيق الإحداثيات</button><button class="btn secondary" type="button" id="geoButton"><i data-icon="navigation" aria-hidden="true"></i><span data-ar="استخدم موقعي" data-en="Use my location">استخدم موقعي</span></button></div>
+        <p id="coordStatus" class="status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prayers">
+  <div class="container">
+    <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="مواقيت اليوم" data-en="TODAY’S TIMES">مواقيت اليوم</p><h2 data-ar="لحظات على مدار اليوم" data-en="Moments throughout the day">لحظات على مدار اليوم</h2></div><p data-ar="تُحسب المواقيت من موقع الشمس، وتبرز البطاقة التالية عند توفر الإحداثيات." data-en="Times are calculated from the sun’s position. The next prayer is highlighted when coordinates are available.">تُحسب المواقيت من موقع الشمس، وتبرز البطاقة التالية عند توفر الإحداثيات.</p></div>
+    <div class="prayer-grid" id="prayerCards">
+      <article class="prayer-card"><p data-ar="الفجر" data-en="Fajr">الفجر</p><strong>—</strong></article><article class="prayer-card"><p data-ar="الشروق" data-en="Sunrise">الشروق</p><strong>—</strong></article><article class="prayer-card"><p data-ar="الظهر" data-en="Dhuhr">الظهر</p><strong>—</strong></article><article class="prayer-card"><p data-ar="العصر" data-en="Asr">العصر</p><strong>—</strong></article><article class="prayer-card"><p data-ar="المغرب" data-en="Maghrib">المغرب</p><strong>—</strong></article><article class="prayer-card"><p data-ar="العشاء" data-en="Isha">العشاء</p><strong>—</strong></article>
+    </div>
+    <p class="notice prayer-caption" data-ar="الحساب فلكي تقريبي، وقد يختلف عن الجداول الرسمية. الأوقات غير المتاحة فلكيًا تظهر بشرطة؛ لا تُطبّق تسوية لخطوط العرض العليا." data-en="Astronomical estimates can differ from official timetables. Unavailable events appear as a dash; no high-latitude adjustment is applied.">الحساب فلكي تقريبي، وقد يختلف عن الجداول الرسمية. الأوقات غير المتاحة فلكيًا تظهر بشرطة؛ لا تُطبّق تسوية لخطوط العرض العليا.</p>
+  </div>
+</section>
+
+<section class="section" id="monthly">
+  <div class="container">
+    <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="نظرة شهرية" data-en="MONTHLY VIEW">نظرة شهرية</p><h2 data-ar="مواقيت الشهر" data-en="Monthly prayer times">مواقيت الشهر</h2></div><div class="month-control"><button class="icon-btn" type="button" id="monthPrev" aria-label="الشهر السابق"><i data-icon="chevron-right" aria-hidden="true"></i></button><span class="month-title" id="monthTitle">—</span><button class="icon-btn" type="button" id="monthNext" aria-label="الشهر التالي"><i data-icon="chevron-left" aria-hidden="true"></i></button></div></div>
+    <div class="table-wrap"><table><thead><tr><th data-ar="التاريخ" data-en="Date">التاريخ</th><th data-ar="الفجر" data-en="Fajr">الفجر</th><th data-ar="الشروق" data-en="Sunrise">الشروق</th><th data-ar="الظهر" data-en="Dhuhr">الظهر</th><th data-ar="العصر" data-en="Asr">العصر</th><th data-ar="المغرب" data-en="Maghrib">المغرب</th><th data-ar="العشاء" data-en="Isha">العشاء</th></tr></thead><tbody id="monthlyBody"><tr><td colspan="7" data-ar="أدخل الإحداثيات لعرض المواقيت." data-en="Set coordinates to see prayer times.">أدخل الإحداثيات لعرض المواقيت.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="section" id="qibla">
+  <div class="container qibla-grid">
+    <div class="qibla-copy"><div class="divider-orbit"></div><p class="eyebrow" data-ar="اتجاه القبلة" data-en="QIBLA DIRECTION">اتجاه القبلة</p><h2 data-ar="وجهتك نحو مكة" data-en="Your direction to Mecca">وجهتك نحو مكة</h2><div class="qibla-value" id="qiblaDegrees">—</div><p data-ar="الزاوية محسوبة من الشمال الحقيقي باتجاه عقارب الساعة. الرسم ثابت بالنسبة للشمال، ولا يستخدم مستشعر اتجاه الهاتف." data-en="Bearing is measured clockwise from true north. The illustration is fixed to north and does not use the phone’s orientation sensor.">الزاوية محسوبة من الشمال الحقيقي باتجاه عقارب الساعة. الرسم ثابت بالنسبة للشمال، ولا يستخدم مستشعر اتجاه الهاتف.</p></div>
+    <div class="compass-wrap"><div class="compass" role="img" aria-label="اتجاه القبلة بالنسبة للشمال"><span class="north" data-ar="شمال" data-en="N">شمال</span><div class="needle" id="needle" hidden></div><div class="compass-center"></div></div></div>
+  </div>
+</section>
+
+<section class="section ramadan-band" id="ramadan">
+  <div class="container ramadan-inner">
+    <div><div class="divider-orbit"></div><p class="eyebrow" data-ar="رمضان" data-en="RAMADAN">رمضان</p><h2 data-ar="الفجر والإفطار" data-en="Fajr and iftar">الفجر والإفطار</h2><p class="muted" id="ramadanStatus" style="margin-top:.8rem" data-ar="تظهر الأوقات عند حلول رمضان وتحديد الإحداثيات." data-en="Times appear during Ramadan after coordinates are set.">تظهر الأوقات عند حلول رمضان وتحديد الإحداثيات.</p></div>
+    <div class="ramadan-times"><div><span data-ar="بداية الصيام · الفجر" data-en="Fasting begins · Fajr">بداية الصيام · الفجر</span><strong id="imsak">—</strong></div><div><span data-ar="الإفطار · المغرب" data-en="Iftar · Maghrib">الإفطار · المغرب</span><strong id="iftar">—</strong></div></div>
+  </div>
+</section>
+
+<section class="section" id="calendar">
+  <div class="container">
+    <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="تقويم واحد، تاريخان" data-en="ONE CALENDAR, TWO DATES">تقويم واحد، تاريخان</p><h2 data-ar="الهجري والميلادي" data-en="Hijri and Gregorian">الهجري والميلادي</h2></div><div class="month-control"><button class="icon-btn" type="button" id="calPrev" aria-label="الشهر السابق"><i data-icon="chevron-right" aria-hidden="true"></i></button><span class="month-title" id="calTitle">—</span><button class="icon-btn" type="button" id="calNext" aria-label="الشهر التالي"><i data-icon="chevron-left" aria-hidden="true"></i></button></div></div>
+    <div class="calendar-grid" id="calendarGrid"><p class="muted" data-ar="يتطلب عرض التقويم تشغيل البرامج في المتصفح." data-en="The calendar requires JavaScript in your browser.">يتطلب عرض التقويم تشغيل البرامج في المتصفح.</p></div>
+    <p class="notice" style="margin-top:1.25rem" data-ar="التاريخ الهجري محسوب بتقويم أم القرى في المتصفح، وقد يختلف عن الإعلان المحلي لرؤية الهلال." data-en="Hijri dates use the browser’s Umm al-Qura calendar and may differ from local moon-sighting announcements.">التاريخ الهجري محسوب بتقويم أم القرى في المتصفح، وقد يختلف عن الإعلان المحلي لرؤية الهلال.</p>
+  </div>
+</section>
+
+<section class="section" id="settings">
+  <div class="container">
+    <div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="تفضيلاتك" data-en="PREFERENCES">تفضيلاتك</p><h2 data-ar="اضبط تجربتك" data-en="Make it yours">اضبط تجربتك</h2></div><p data-ar="طريقة الحساب والإحداثيات والمنطقة الزمنية تبقى خلال الجلسة الحالية." data-en="Calculation method, coordinates, and time zone remain for the current session.">طريقة الحساب والإحداثيات والمنطقة الزمنية تبقى خلال الجلسة الحالية.</p></div>
+    <div class="settings-grid">
+      <div class="panel">
+        <div class="setting-row"><label for="method" data-ar="طريقة حساب الفجر والعشاء" data-en="Fajr and Isha calculation method">طريقة حساب الفجر والعشاء</label><select id="method"><option value="mwl" data-ar="رابطة العالم الإسلامي: 18° و17°" data-en="Muslim World League: 18° and 17°">رابطة العالم الإسلامي: 18° و17°</option><option value="egypt" data-ar="الهيئة المصرية: 19.5° و17.5°" data-en="Egyptian: 19.5° and 17.5°">الهيئة المصرية: 19.5° و17.5°</option><option value="makkah" data-ar="أم القرى: 18.5° والعشاء بعد 90 دقيقة" data-en="Umm al-Qura: 18.5° and Isha 90 minutes later">أم القرى: 18.5° والعشاء بعد 90 دقيقة</option></select><p data-ar="العصر بظلّ مثله. لا تُضاف تعديلات الجداول المحلية أو تعديلات رمضان الخاصة." data-en="Asr uses the standard shadow factor. Local timetable adjustments and special Ramadan adjustments are not applied.">العصر بظلّ مثله. لا تُضاف تعديلات الجداول المحلية أو تعديلات رمضان الخاصة.</p></div>
+        <div class="setting-row"><h3 data-ar="اللغة والمظهر" data-en="Language and appearance">اللغة والمظهر</h3><p data-ar="استخدم زري اللغة والمظهر في أعلى الصفحة." data-en="Use the language and appearance buttons at the top of the page.">استخدم زري اللغة والمظهر في أعلى الصفحة.</p></div>
+      </div>
+      <div class="panel">
+        <h3 data-ar="تنبيهات الصلاة" data-en="Prayer alerts">تنبيهات الصلاة</h3><p class="muted" style="margin:.6rem 0 1rem" data-ar="تحتاج إذن الإشعارات، وتعمل فقط عندما تبقى الصفحة مفتوحة. قد يقيّد المتصفح عملها في الخلفية." data-en="Notifications need permission and work only while this page is open. Browsers may limit them in the background.">تحتاج إذن الإشعارات، وتعمل فقط عندما تبقى الصفحة مفتوحة. قد يقيّد المتصفح عملها في الخلفية.</p>
+        <button class="btn secondary" id="notifyButton" type="button"><i data-icon="bell" aria-hidden="true"></i><span data-ar="تفعيل التنبيهات" data-en="Enable alerts">تفعيل التنبيهات</span></button>
+        <button class="btn secondary" id="notifyOff" type="button" data-ar="إيقاف التنبيهات" data-en="Turn off alerts">إيقاف التنبيهات</button>
+        <p id="notifyStatus" class="status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="container footer-inner">
+  <div><a class="brand" href="#now"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 9A19 19 0 1 0 42 25" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M16 31 31 16M24 24l9 4" fill="none" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/><circle cx="35" cy="9" r="3" fill="var(--accent)"/></svg><span>Time &amp; Prayer</span></a><p data-ar="وقتك وصلاتك، في مساحة واحدة." data-en="Your time and prayer, in one place.">وقتك وصلاتك، في مساحة واحدة.</p></div>
+  <div class="footer-links"><a href="#prayers" data-ar="المواقيت" data-en="Prayer times">المواقيت</a><a href="#calendar" data-ar="التقويم" data-en="Calendar">التقويم</a><a href="#settings" data-ar="الإعدادات" data-en="Settings">الإعدادات</a></div>
+  <p>Time &amp; Prayer</p>
+</div></footer>
+<script src="scripts/navigation.js"></script>
+<script src="scripts/astronomy.js"></script>
+<script src="scripts/app.js"></script>
+</body>
+</html>

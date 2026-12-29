@@ -1,0 +1,8 @@
+{
+  "name": "Time &amp; Prayer",
+  "short_name": "Time &amp; P",
+  "start_url": "./index.html",
+  "display": "browser",
+  "lang": "ar",
+  "dir": "rtl"
+}

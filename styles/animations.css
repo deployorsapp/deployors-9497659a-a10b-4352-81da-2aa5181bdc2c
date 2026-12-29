@@ -1,0 +1,2 @@
+
+a,button,.prayer-card{transition:color .25s ease,background .25s ease,border-color .25s ease,transform .25s ease}.prayer-card:hover{transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
