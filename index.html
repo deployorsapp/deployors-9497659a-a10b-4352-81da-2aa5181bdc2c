@@ -101,8 +101,15 @@
 
 <section class="section" id="calendar">
 <div class="container">
-<div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="تقويم واحد، تاريخان" data-en="ONE CALENDAR, TWO DATES">تقويم واحد، تاريخان</p><h2 data-ar="الهجري والميلادي" data-en="Hijri and Gregorian">الهجري والميلادي</h2></div><div class="month-control"><button class="icon-btn" type="button" id="calPrev" aria-label="الشهر السابق"><i data-icon="chevron-right" aria-hidden="true"></i></button><span class="month-title" id="calTitle">—</span><button class="icon-btn" type="button" id="calNext" aria-label="الشهر التالي"><i data-icon="chevron-left" aria-hidden="true"></i></button></div></div>
+<div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="تقويم واحد، تاريخان" data-en="ONE CALENDAR, TWO DATES">تقويم واحد، تاريخان</p><h2 data-ar="الهجري والميلادي" data-en="Hijri and Gregorian">الهجري والميلادي</h2></div></div>
+<div class="calendar-shell">
+<div class="calendar-toolbar">
+<div class="calendar-toolbar-label"><i data-icon="calendar" aria-hidden="true"></i><div><strong data-ar="التقويم الشهري" data-en="Monthly calendar">التقويم الشهري</strong><small data-ar="الميلادي مع التاريخ الهجري" data-en="Gregorian with Hijri dates">الميلادي مع التاريخ الهجري</small></div></div>
+<div class="month-control"><button class="icon-btn" type="button" id="calPrev" aria-label="الشهر السابق"><i data-icon="chevron-right" aria-hidden="true"></i></button><span class="month-title" id="calTitle" aria-live="polite">—</span><button class="icon-btn" type="button" id="calNext" aria-label="الشهر التالي"><i data-icon="chevron-left" aria-hidden="true"></i></button></div>
+</div>
 <div class="calendar-grid" id="calendarGrid"><p class="muted" data-ar="يتطلب عرض التقويم تشغيل البرامج في المتصفح." data-en="The calendar requires JavaScript in your browser.">يتطلب عرض التقويم تشغيل البرامج في المتصفح.</p></div>
+<div class="calendar-legend" data-ar="اليوم الحالي" data-en="Today">اليوم الحالي</div>
+</div>
 <p class="notice" style="margin-top:1.25rem" data-ar="التاريخ الهجري محسوب بتقويم أم القرى في المتصفح، وقد يختلف عن الإعلان المحلي لرؤية الهلال." data-en="Hijri dates use the browser’s Umm al-Qura calendar and may differ from local moon-sighting announcements.">التاريخ الهجري محسوب بتقويم أم القرى في المتصفح، وقد يختلف عن الإعلان المحلي لرؤية الهلال.</p>
 </div>
 </section>

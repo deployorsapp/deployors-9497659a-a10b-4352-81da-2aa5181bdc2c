@@ -18,6 +18,8 @@ function translate(){
  $('langToggle').textContent=state.lang==='ar'?'EN':'ع';
  $('langToggle').setAttribute('aria-label',text('Switch language','تغيير اللغة'));
  $('menuToggle').setAttribute('aria-label',text('فتح القائمة','Open menu'));
+ $('calPrev').setAttribute('aria-label',text('الشهر السابق','Previous month'));
+ $('calNext').setAttribute('aria-label',text('الشهر التالي','Next month'));
 }
 function monthName(p){return new Intl.DateTimeFormat(locale(),{timeZone:'UTC',month:'long',year:'numeric',calendar:'gregory'}).format(new Date(Date.UTC(p.y,p.m-1,15,12)))}
 function offsetMonth(p,n){const d=new Date(Date.UTC(p.y,p.m-1+n,1,12));return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:1}}
@@ -93,9 +95,16 @@ function renderCalendar(){
  const weekdays=state.lang==='ar'?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
  weekdays.forEach(w=>{const e=document.createElement('div');e.className='cal-weekday';e.textContent=w;grid.append(e)});
  const start=new Date(Date.UTC(p.y,p.m-1,1,12)).getUTCDay(),days=new Date(Date.UTC(p.y,p.m,0)).getUTCDate(),today=currentDate();
- for(let i=0;i<start;i++){const e=document.createElement('div');e.className='cal-blank';grid.append(e)}
+ for(let i=0;i<start;i++){const e=document.createElement('div');e.className='cal-blank';e.setAttribute('aria-hidden','true');grid.append(e)}
  const fmt=new Intl.DateTimeFormat(locale(),{timeZone:'UTC',calendar:'islamic-umalqura',day:'numeric',month:'short'});
- for(let d=1;d<=days;d++){const e=document.createElement('div');e.className='cal-day'+(today.y===p.y&&today.m===p.m&&today.d===d?' today':'');const n=document.createElement('strong');n.textContent=String(d);const h=document.createElement('span');h.textContent=fmt.format(new Date(Date.UTC(p.y,p.m-1,d,12)));e.append(n,h);grid.append(e)}
+ for(let d=1;d<=days;d++){
+  const isToday=today.y===p.y&&today.m===p.m&&today.d===d;
+  const e=document.createElement('div');e.className='cal-day'+(isToday?' today':'');
+  if(isToday)e.setAttribute('aria-current','date');
+  const n=document.createElement('strong');n.textContent=String(d);
+  const h=document.createElement('span');h.textContent=fmt.format(new Date(Date.UTC(p.y,p.m-1,d,12)));
+  e.append(n,h);grid.append(e);
+ }
 }
 function renderAll(){renderCities();renderZones();renderPrayers();renderMonthly();renderQibla();renderRamadan();renderCalendar();renderClock()}
 function checkNotifications(now,today){

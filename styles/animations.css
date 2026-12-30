@@ -1,2 +1,2 @@
 
-a,button,.prayer-card{transition:color .25s ease,background .25s ease,border-color .25s ease,transform .25s ease}.prayer-card:hover{transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+a,button,.prayer-card{transition:color .25s ease,background .25s ease,border-color .25s ease,transform .25s ease}.prayer-card:hover{transform:translateY(-3px)}.tasbih-add{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.tasbih-add:active{transform:none}}
