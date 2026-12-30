@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const methods={mwl:{fajr:18,isha:17},egypt:{fajr:19.5,isha:17.5},makkah:{fajr:18.5,interval:90}};
 const keys=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
 const names={ar:{fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},en:{fajr:'Fajr',sunrise:'Sunrise',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'}};
-const state={lang:'ar',zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',lat:null,lon:null,city:null,method:'mwl',month:null,calendar:null,alerts:false,lastTick:Date.now(),dayKey:'',zoneList:[]};
+const state={lang:'ar',zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',lat:null,lon:null,city:null,locationSource:null,method:'mwl',month:null,calendar:null,alerts:false,lastTick:Date.now(),dayKey:'',zoneList:[]};
 const text=(ar,en)=>state.lang==='ar'?ar:en;
 const locale=()=>state.lang==='ar'?'ar-SA':'en-US';
 const zoneParts=(date,zone=state.zone)=>{const parts=new Intl.DateTimeFormat('en-US-u-ca-gregory-nu-latn',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);const get=k=>Number(parts.find(p=>p.type===k).value);return {y:get('year'),m:get('month'),d:get('day')}};
@@ -20,6 +20,8 @@ function translate(){
  $('menuToggle').setAttribute('aria-label',text('فتح القائمة','Open menu'));
  $('calPrev').setAttribute('aria-label',text('الشهر السابق','Previous month'));
  $('calNext').setAttribute('aria-label',text('الشهر التالي','Next month'));
+ $('monthPrev').setAttribute('aria-label',text('الشهر السابق','Previous month'));
+ $('monthNext').setAttribute('aria-label',text('الشهر التالي','Next month'));
 }
 function monthName(p){return new Intl.DateTimeFormat(locale(),{timeZone:'UTC',month:'long',year:'numeric',calendar:'gregory'}).format(new Date(Date.UTC(p.y,p.m-1,15,12)))}
 function offsetMonth(p,n){const d=new Date(Date.UTC(p.y,p.m-1+n,1,12));return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:1}}
@@ -29,9 +31,9 @@ function renderCities(){
  const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=text('اختر مدينة سعودية','Choose a Saudi city');select.append(placeholder);
  for(const city of saudiCities){const o=document.createElement('option');o.value=city.id;o.textContent=city[state.lang];select.append(o)}
  select.value=state.city||'';
- $('cityStatus').textContent=state.city?text('المدينة المختارة: ','Selected city: ')+saudiCities.find(c=>c.id===state.city)[state.lang]:'';
  const city=saudiCities.find(c=>c.id===state.city);
- $('headerCity').textContent=city?text('المدينة: ','City: ')+city[state.lang]:hasLocation()?text('الموقع بالإحداثيات','Location by coordinates'):text('اختر مدينتك','Choose your city');
+ $('cityStatus').textContent=city?text('المدينة المختارة: ','Selected city: ')+city[state.lang]:'';
+ $('headerCity').textContent=city?text('المدينة: ','City: ')+city[state.lang]:state.locationSource==='device'?text('موقع الجهاز','Device location'):hasLocation()?text('الموقع بالإحداثيات','Location by coordinates'):text('اختر مدينتك','Choose your city');
 }
 function renderZones(){
  const query=$('zoneSearch').value.trim().toLowerCase().replace(/ /g,'_');
@@ -48,8 +50,8 @@ function renderClock(){
  $('clock').replaceChildren(document.createTextNode(part('hour')+':'+part('minute')));
  const seconds=document.createElement('small');seconds.textContent=' '+part('second');$('clock').append(seconds);
  const city=saudiCities.find(c=>c.id===state.city);
- $('heroZone').textContent=city?city[state.lang]:state.zone.replaceAll('_',' ');
- $('heroZoneLabel').textContent=city?text('السعودية · توقيت الرياض','Saudi Arabia · Riyadh time'):text('المنطقة الزمنية المختارة','Selected time zone');
+ $('heroZone').textContent=city?city[state.lang]:state.locationSource==='device'?text('موقع الجهاز','Device location'):state.zone.replaceAll('_',' ');
+ $('heroZoneLabel').textContent=city?text('السعودية · توقيت الرياض','Saudi Arabia · Riyadh time'):text('المنطقة الزمنية: ','Time zone: ')+state.zone;
  $('gregorian').textContent=new Intl.DateTimeFormat(locale(),{timeZone:state.zone,calendar:'gregory',dateStyle:'full'}).format(now);
  $('hijri').textContent=new Intl.DateTimeFormat(locale(),{timeZone:state.zone,calendar:'islamic-umalqura',year:'numeric',month:'long',day:'numeric'}).format(now);
  const today=currentDate(),key=`${today.y}-${today.m}-${today.d}`;
@@ -113,10 +115,10 @@ function checkNotifications(now,today){
  const periods=[-1,0,1].flatMap(n=>{const t=calc(shiftDate(today,n));return keys.filter(k=>k!=='sunrise'&&t[k]!==null).map(k=>({key:k,time:t[k]}))});
  for(const event of periods){if(event.time>state.lastTick&&event.time<=now){try{new Notification(text('حان وقت الصلاة','Prayer time'),{body:names[state.lang][event.key]+' · '+eventTime(event.time)})}catch(e){$('notifyStatus').textContent=text('تعذر عرض الإشعار في هذا المتصفح.','This browser could not display the notification.')}}}
 }
-function applyCoordinates(){
+function applyCoordinates(source='manual'){
  const latText=$('latitude').value.trim(),lonText=$('longitude').value.trim(),lat=Number(latText),lon=Number(lonText);
  if(!latText||!lonText||!Number.isFinite(lat)||!Number.isFinite(lon)||lat < -90||lat > 90||lon < -180||lon > 180){$('coordStatus').textContent=text('أدخل خط عرض بين -90 و90 وخط طول بين -180 و180.','Enter a latitude from -90 to 90 and longitude from -180 to 180.');$('coordStatus').classList.add('error');return false}
- state.city=null;state.lat=lat;state.lon=lon;state.lastTick=Date.now();$('coordStatus').classList.remove('error');$('coordStatus').textContent=text('تم تطبيق الإحداثيات. تأكد من اختيار منطقتها الزمنية أعلاه.','Coordinates applied. Verify their time zone above.');renderAll();return true;
+ state.city=null;state.locationSource=source;state.lat=lat;state.lon=lon;state.lastTick=Date.now();$('coordStatus').classList.remove('error');$('coordStatus').textContent=text('تم تطبيق الإحداثيات. تأكد من اختيار منطقتها الزمنية أعلاه.','Coordinates applied. Verify their time zone above.');renderAll();return true;
 }
 function resetMonths(){const p=currentDate();state.month={y:p.y,m:p.m,d:1};state.calendar={y:p.y,m:p.m,d:1}}
 try{
@@ -128,8 +130,8 @@ try{
 try{
  $('saudiCity').addEventListener('change',e=>{
   const city=saudiCities.find(c=>c.id===e.target.value);
-  if(!city){state.city=null;state.lat=null;state.lon=null;$('latitude').value='';$('longitude').value='';$('coordStatus').textContent='';state.lastTick=Date.now();renderAll();return}
-  state.city=city.id;state.lat=city.lat;state.lon=city.lon;state.zone='Asia/Riyadh';state.dayKey='';state.lastTick=Date.now();
+  if(!city){state.city=null;state.locationSource=null;state.lat=null;state.lon=null;$('latitude').value='';$('longitude').value='';$('coordStatus').textContent='';state.lastTick=Date.now();renderAll();return}
+  state.city=city.id;state.locationSource='city';state.lat=city.lat;state.lon=city.lon;state.zone='Asia/Riyadh';state.dayKey='';state.lastTick=Date.now();
   $('latitude').value=city.lat;$('longitude').value=city.lon;$('zoneSearch').value='';
   $('coordStatus').classList.remove('error');$('coordStatus').textContent=text('ضُبط الموقع والمنطقة الزمنية للمدينة المختارة.','Coordinates and time zone set for the selected city.');
   resetMonths();renderAll();
@@ -138,15 +140,19 @@ try{
  $('zoneSelect').addEventListener('change',e=>{
   if(!e.target.value)return;
   state.zone=e.target.value;
-  if(state.city&&state.zone!=='Asia/Riyadh'){state.city=null;state.lat=null;state.lon=null;$('latitude').value='';$('longitude').value='';$('coordStatus').textContent=text('أدخل إحداثيات تتوافق مع المنطقة الزمنية الجديدة.','Enter coordinates matching the new time zone.')}
+  if(state.city&&state.zone!=='Asia/Riyadh'){state.city=null;state.locationSource=null;state.lat=null;state.lon=null;$('latitude').value='';$('longitude').value='';$('coordStatus').textContent=text('أدخل إحداثيات تتوافق مع المنطقة الزمنية الجديدة.','Enter coordinates matching the new time zone.')}
   else if(hasLocation()&&!state.city)$('coordStatus').textContent=text('تحقق أن الإحداثيات تطابق المنطقة الزمنية الجديدة.','Check that the coordinates match the new time zone.');
   state.dayKey='';state.lastTick=Date.now();resetMonths();renderAll();
  });
- $('applyCoords').addEventListener('click',applyCoordinates);
+ $('applyCoords').addEventListener('click',()=>applyCoordinates('manual'));
  $('geoButton').addEventListener('click',()=>{
   if(!navigator.geolocation){$('coordStatus').textContent=text('تحديد الموقع غير متاح في هذا المتصفح.','Location is unavailable in this browser.');return}
   $('coordStatus').textContent=text('جارٍ طلب الموقع…','Requesting location…');$('geoButton').disabled=true;
-  navigator.geolocation.getCurrentPosition(pos=>{$('geoButton').disabled=false;$('latitude').value=pos.coords.latitude.toFixed(6);$('longitude').value=pos.coords.longitude.toFixed(6);applyCoordinates();$('coordStatus').textContent=text('تم تحديد الإحداثيات. اختر منطقتها الزمنية يدويًا وتحقق منها.','Coordinates found. Select and verify their time zone manually.')},err=>{$('geoButton').disabled=false;$('coordStatus').textContent=text('تعذر تحديد الموقع: ','Could not determine location: ')+err.message},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+  navigator.geolocation.getCurrentPosition(pos=>{
+   $('geoButton').disabled=false;
+   $('latitude').value=pos.coords.latitude.toFixed(6);$('longitude').value=pos.coords.longitude.toFixed(6);
+   if(applyCoordinates('device'))$('coordStatus').textContent=text('تم تحديد الإحداثيات. تحقق من اختيار المنطقة الزمنية المناسبة أعلاه.','Coordinates found. Verify the selected time zone above.');
+  },err=>{$('geoButton').disabled=false;$('coordStatus').textContent=text('تعذر تحديد الموقع: ','Could not determine location: ')+err.message},{enableHighAccuracy:false,timeout:15000,maximumAge:60000});
  });
  $('method').addEventListener('change',e=>{state.method=e.target.value;state.lastTick=Date.now();renderAll()});
  $('monthPrev').addEventListener('click',()=>{state.month=offsetMonth(state.month,-1);renderMonthly()});

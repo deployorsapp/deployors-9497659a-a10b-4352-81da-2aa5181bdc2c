@@ -39,14 +39,14 @@
 <p class="hero-location"><strong id="heroZone">—</strong><br><span id="heroZoneLabel" data-ar="المنطقة الزمنية المختارة" data-en="Selected time zone">المنطقة الزمنية المختارة</span></p>
 <div class="orbit-clock"><h1 class="clock" id="clock" aria-label="الوقت الحالي">--:--<small> --</small></h1><div class="dates"><span id="gregorian">—</span><span aria-hidden="true">·</span><span id="hijri">—</span></div></div>
 <div class="next-prayer"><span data-ar="الصلاة القادمة" data-en="Next prayer">الصلاة القادمة</span><strong id="nextPrayer">—</strong><span id="countdown" class="muted">—</span></div>
-<a class="btn" href="#location"><i data-icon="map-pin" aria-hidden="true"></i><span data-ar="اختر مدينتك" data-en="Choose your city">اختر مدينتك</span></a>
-<p class="hero-note" data-ar="اختر مدينة سعودية أو أدخل موقعك لعرض المواقيت." data-en="Choose a Saudi city or set your location to see prayer times.">اختر مدينة سعودية أو أدخل موقعك لعرض المواقيت.</p>
+<a class="btn" href="#location"><i data-icon="map-pin" aria-hidden="true"></i><span data-ar="اختر مدينتك أو حدد موقعك" data-en="Choose a city or use your location">اختر مدينتك أو حدد موقعك</span></a>
+<p class="hero-note" data-ar="اختر مدينة سعودية أو حدد موقعك لعرض المواقيت." data-en="Choose a Saudi city or set your location to see prayer times.">اختر مدينة سعودية أو حدد موقعك لعرض المواقيت.</p>
 </div>
 </section>
 
 <section class="section" id="location">
 <div class="container">
-<div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="المكان والوقت" data-en="PLACE AND TIME">المكان والوقت</p><h2 data-ar="اختر أين أنت" data-en="Choose your location">اختر أين أنت</h2></div><p data-ar="اختر مدينة من القائمة، أو استخدم المنطقة الزمنية والإحداثيات لموقع آخر." data-en="Choose a listed city, or use a time zone and coordinates for another location.">اختر مدينة من القائمة، أو استخدم المنطقة الزمنية والإحداثيات لموقع آخر.</p></div>
+<div class="section-head"><div><div class="divider-orbit"></div><p class="eyebrow" data-ar="المكان والوقت" data-en="PLACE AND TIME">المكان والوقت</p><h2 data-ar="اختر أين أنت" data-en="Choose your location">اختر أين أنت</h2></div><p data-ar="اختر مدينة من القائمة، أو حدد موقعك من جهازك، أو أدخل الإحداثيات يدويًا." data-en="Choose a listed city, use your device location, or enter coordinates manually.">اختر مدينة من القائمة، أو حدد موقعك من جهازك، أو أدخل الإحداثيات يدويًا.</p></div>
 <div class="location-grid">
 <div class="panel city-box">
 <h3 data-ar="المدن السعودية" data-en="Saudi cities">المدن السعودية</h3>
@@ -61,10 +61,10 @@
 </div>
 <div class="panel">
 <h3 data-ar="إحداثيات الصلاة والقبلة" data-en="Coordinates for prayer and qibla">إحداثيات الصلاة والقبلة</h3>
-<p data-ar="تحقق من أن الإحداثيات والمنطقة الزمنية تخصان المكان نفسه." data-en="Make sure the coordinates and time zone refer to the same location.">تحقق من أن الإحداثيات والمنطقة الزمنية تخصان المكان نفسه.</p>
+<p data-ar="اسمح بالوصول إلى موقع جهازك، أو أدخل إحداثياتك يدويًا. تحقق من اختيار المنطقة الزمنية المطابقة." data-en="Allow access to your device location or enter coordinates manually. Verify the matching time zone.">اسمح بالوصول إلى موقع جهازك، أو أدخل إحداثياتك يدويًا. تحقق من اختيار المنطقة الزمنية المطابقة.</p>
 <div class="field-grid"><div><label for="latitude" data-ar="خط العرض" data-en="Latitude">خط العرض</label><input id="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" placeholder="24.7136"></div><div><label for="longitude" data-ar="خط الطول" data-en="Longitude">خط الطول</label><input id="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" placeholder="46.6753"></div></div>
-<div class="field-actions"><button class="btn" type="button" id="applyCoords" data-ar="تطبيق الإحداثيات" data-en="Apply coordinates">تطبيق الإحداثيات</button><button class="btn secondary" type="button" id="geoButton"><i data-icon="navigation" aria-hidden="true"></i><span data-ar="استخدم موقعي" data-en="Use my location">استخدم موقعي</span></button></div>
-<p id="coordStatus" class="status" role="status"></p>
+<div class="field-actions"><button class="btn" type="button" id="geoButton"><i data-icon="navigation" aria-hidden="true"></i><span data-ar="حدد موقعي الجغرافي" data-en="Use my location">حدد موقعي الجغرافي</span></button><button class="btn secondary" type="button" id="applyCoords" data-ar="تطبيق الإحداثيات" data-en="Apply coordinates">تطبيق الإحداثيات</button></div>
+<p id="coordStatus" class="status" role="status" aria-live="polite"></p>
 </div>
 </div>
 </div>
